@@ -92,3 +92,17 @@ ssh-keygen -t ed25519 -f ~/.ssh/project18 -C "project18C"
 *****************
 Şablon yaklaşımı: templatefile() ve file()
 *****************
+***
+Aşama 2: sistem hazırlığı >>>(swap, modüller, sysctl,containerd, kubeadm paketleri)
+ansible-doc ansible.builtin.apt          # modülün tam belgesi, internet gerekmez
+ansible-doc -l | grep -i sysctl          # ilgili modülleri ara
+
+
+
+***
+Aşama 3: kubeadm init + join (master başlatılır, worker'lar katılır)
+
+***
+Aşama 4: CNI + doğrulama (kubectl get nodes → Ready)
+
+***
